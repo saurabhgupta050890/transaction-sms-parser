@@ -38,12 +38,17 @@ export const processMessage = (message: string): string[] => {
 	messageStr = messageStr.replace(/\r/g, " ");
 	// remove 'ending'
 	messageStr = messageStr.replace(/ending /g, "");
-	// replace 'x'
-	messageStr = messageStr.replace(/x|[*]/g, "");
+	// remove 'x' and '*' that mask an account number, but not an 'x' in a word
+	// or in a UPI address
+	messageStr = messageStr.replace(
+		/(^|[^a-z]|\bac)x+(?![a-z])(?![\w.-]*@)/g,
+		"$1",
+	);
+	messageStr = messageStr.replace(/[*]/g, "");
 	// // remove 'is' 'with'
 	// message = message.replace(/\bis\b|\bwith\b/g, '');
 	// replace 'is'
-	messageStr = messageStr.replace(/is /g, "");
+	messageStr = messageStr.replace(/\bis /g, "");
 	// replace 'with'
 	messageStr = messageStr.replace(/with /g, "");
 	// remove 'no.'
