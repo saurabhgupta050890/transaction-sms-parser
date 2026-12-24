@@ -19,6 +19,10 @@ const extractBalance = (
 		char = message[start];
 
 		if (char >= "0" && char <= "9") {
+			// a '-' right before the first digit makes the balance negative
+			if (!sawNumber && message[start - 1] === "-") {
+				balance = "-";
+			}
 			sawNumber = true;
 			// is_start = false;
 			balance += char;
