@@ -23,7 +23,8 @@ export const outstandingBalanceKeywords = ["outstanding"];
 
 export const wallets = ["paytm", "simpl", "lazypay", "amazon_pay"];
 
-export const upiKeywords = ["upi", "ref no", "upi ref", "upi ref no", "ref"];
+// the last one found in the message is used, so a longer keyword comes later
+export const upiKeywords = ["upi", "ref", "upi ref", "ref no", "upi ref no"];
 
 export const combinedWords: ICombinedWords[] = [
 	{

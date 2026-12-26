@@ -36,7 +36,7 @@ const extractMerchantInfo = (message: TMessageType) => {
 		if (isNumber(nextWord)) {
 			transactionDetails.referenceNo = nextWord;
 		} else if (transactionDetails.merchant) {
-			const [longestNumeric] = nextWord
+			const longestNumeric = nextWord
 				.split(/[^0-9]/gi)
 				.sort((a, b) => b.length - a.length)[0];
 			if (longestNumeric) {
