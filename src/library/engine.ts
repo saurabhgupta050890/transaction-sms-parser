@@ -20,7 +20,7 @@ export const getTransactionAmount = (message: TMessageType): string => {
 	if (index === -1) {
 		return "";
 	}
-	let money = message[index + 1];
+	let money = processedMessage[index + 1];
 
 	money = money.replace(/,/g, "");
 
@@ -28,7 +28,7 @@ export const getTransactionAmount = (message: TMessageType): string => {
 	// Look ahead one index and check for valid money
 	// Else return the found money
 	if (Number.isNaN(Number(money))) {
-		money = message[index + 2];
+		money = processedMessage[index + 2];
 		money = money?.replace(/,/g, "");
 
 		// If this is also false positive, return ""
